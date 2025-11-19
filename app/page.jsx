@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { FiDownload } from "react-icons/fi";
 
@@ -5,15 +8,35 @@ import { FiDownload } from "react-icons/fi";
 import Social from "@/components/Social";
 import Photo from "@/components/Photo";
 import PathDrawing from "@/components/NamePathDraw";
+import OutlinePathDraw from "@/components/OutlinePathDraw";
 
 const Home = () => {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    // Check if window width is xl breakpoint (1280px for Tailwind)
+    const checkScreenSize = () => {
+      setIsDesktop(window.innerWidth >= 1280);
+    };
+
+    // Check on mount
+    checkScreenSize();
+
+    // Add event listener for window resize
+    window.addEventListener("resize", checkScreenSize);
+
+    // Cleanup
+    return () => window.removeEventListener("resize", checkScreenSize);
+  }, []);
+
   return (
     <section className="h-full">
-      <div className="container mx-auto h-full">
+      <div className="container mx-auto h-full relative">
         <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-8 xl:pb-24">
           {/* text */}
-          <div className="text-center xl:text-left order-2 xl:order-none">
-            <span className="text-xl">Software Engineer</span>
+          <div className="text-center xl:text-left order-2 xl:order-none relative">
+            {isDesktop && <OutlinePathDraw />}
+            <span className="text-xl">Sofware Engineer</span>
             <PathDrawing />
             {/* button and socials */}
             <div className="flex flex-col xl:flex-row items-center gap-8">
@@ -33,7 +56,6 @@ const Home = () => {
                   iconStyles="w-9 h-9 border border-accent rounded-full flex justify-center items-center text-accent text-base hover:bg-accent hover:text-primary hover:transition-all duration-500"
                 />
               </div>
-
             </div>
           </div>
           {/* photo */}
@@ -43,8 +65,8 @@ const Home = () => {
         </div>
       </div>
       {/* <Stats /> */}
-    </section >
-  )
-}
+    </section>
+  );
+};
 
 export default Home;

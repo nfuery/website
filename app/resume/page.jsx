@@ -47,7 +47,7 @@ const experience = {
         "Relevant work and research experience",
     items: [
         {
-            company: "Roku, Inc.",
+            company: "Roku Inc.",
             position: "Software Engineer, Machine Learning",
             duration: "December 2025 - Present",
         },
